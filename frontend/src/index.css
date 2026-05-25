@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme (Default) - Warm Off-White / Premium Feel */
+    --color-primary: #4F46E5;
+    --color-primary-light: #818CF8;
+    --color-primary-dark: #3730A3;
+    --color-primary-glow: rgba(79, 70, 229, 0.2);
+
+    --color-secondary: #0EA5E9;
+    --color-secondary-light: #38BDF8;
+
+    --color-accent: #F59E0B;
+    --color-accent-light: #FCD34D;
+
+    --color-success: #10B981;
+    --color-success-light: #34D399;
+    --color-success-glow: rgba(16, 185, 129, 0.2);
+
+    --color-danger: #EF4444;
+    --color-danger-light: #FCA5A5;
+
+    --color-warning: #F97316;
+
+    --color-surface: #FFFFFF;
+    --color-surface-hover: #F8FAFC;
+    --color-surface-active: #F1F5F9;
+
+    --color-bg: #FAFAF9;
+    --color-bg-secondary: #F4F4F5;
+    --color-bg-tertiary: #E4E4E7;
+
+    --color-border: #E5E7EB;
+    --color-border-light: #F3F4F6;
+
+    --color-text-primary: #0F172A;
+    --color-text-secondary: #475569;
+    --color-text-muted: #94A3B8;
+
+    --shadow-color: rgba(15, 23, 42, 0.06);
+    --shadow-color-hover: rgba(15, 23, 42, 0.12);
+  }
+
+  .dark {
+    /* Dark Theme - Refined Slate */
+    --color-primary: #4F46E5;
+    --color-primary-light: #818CF8;
+    --color-primary-dark: #3730A3;
+    --color-primary-glow: rgba(79, 70, 229, 0.35);
+
+    --color-secondary: #0EA5E9;
+    --color-secondary-light: #38BDF8;
+
+    --color-accent: #F59E0B;
+    --color-accent-light: #FCD34D;
+
+    --color-success: #10B981;
+    --color-success-light: #34D399;
+    --color-success-glow: rgba(16, 185, 129, 0.35);
+
+    --color-danger: #EF4444;
+    --color-danger-light: #FCA5A5;
+
+    --color-warning: #F97316;
+
+    --color-surface: #1E293B;
+    --color-surface-hover: #2D3F55;
+    --color-surface-active: #334155;
+
+    --color-bg: #0F172A;
+    --color-bg-secondary: #1E293B;
+    --color-bg-tertiary: #334155;
+
+    --color-border: #334155;
+    --color-border-light: #475569;
+
+    --color-text-primary: #F8FAFC;
+    --color-text-secondary: #CBD5E1;
+    --color-text-muted: #94A3B8;
+
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --shadow-color-hover: rgba(0, 0, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html { 
+    font-family: 'Inter', sans-serif; 
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 { 
+    font-family: 'Outfit', sans-serif; 
+  }
+
+  /* Custom Scrollbar - Responsive to theme */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+  
+  /* Selection styling */
+  ::selection {
+    background: var(--color-primary-light);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  /* Legacy Component Classes (To be phased out during refactoring) */
+  .card {
+    @apply bg-surface rounded-2xl border border-border p-6 shadow-card transition-colors duration-300;
+  }
+  .card-hover {
+    @apply card transition-all duration-300 hover:border-border-light hover:shadow-card-hover hover:-translate-y-1;
+  }
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-dark text-white font-semibold px-5 py-2.5 rounded-xl
+           transition-all duration-200 hover:shadow-glow active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-surface hover:bg-surface-hover text-text-primary border border-border
+           font-medium px-5 py-2.5 rounded-xl transition-all duration-200 active:scale-95;
+  }
+  .btn-danger {
+    @apply text-danger font-medium px-5 py-2.5 rounded-xl transition-all duration-200;
+    background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-danger) 20%, transparent);
+  }
+  .btn-danger:hover {
+    background: color-mix(in srgb, var(--color-danger) 20%, transparent);
+  }
+  .btn-icon {
+    @apply p-2 rounded-xl hover:bg-surface-hover transition-colors duration-200 text-text-muted hover:text-text-primary;
+  }
+  .input {
+    @apply bg-bg-secondary border border-border text-text-primary placeholder-text-muted
+           rounded-xl px-4 py-3 w-full focus:outline-none focus:border-primary
+           focus:ring-2 transition-all duration-200;
+    --tw-ring-color: var(--color-primary-glow);
+  }
+  .label {
+    @apply text-text-secondary text-sm font-medium mb-1.5 block;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .progress-bar {
+    @apply w-full bg-bg-tertiary rounded-full overflow-hidden;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary
+           hover:bg-surface-hover hover:text-text-primary transition-all duration-200 cursor-pointer;
+  }
+  .sidebar-link.active {
+    @apply text-primary font-medium;
+    background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  }
+  
+  /* Utilities for glassmorphism */
+  .glass {
+    @apply backdrop-blur-md border border-white/10 dark:border-white/5;
+    background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  }
+}
+
+/* Markdown - Adaptive to theme */
+.prose-custom h1, .prose-custom h2, .prose-custom h3 {
+  color: var(--color-text-primary); font-family: 'Outfit', sans-serif; margin: 1.2rem 0 0.6rem;
+}
+.prose-custom p    { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 0.8rem; }
+.prose-custom code { background: var(--color-bg-tertiary); color: var(--color-primary-light); padding: 2px 6px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+.prose-custom pre  { background: var(--color-bg-secondary); border: 1px solid var(--color-border); border-radius: 12px; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
+.prose-custom ul, .prose-custom ol { color: var(--color-text-secondary); padding-left: 1.5rem; margin-bottom: 0.8rem; }
+.prose-custom blockquote { border-left: 3px solid var(--color-primary); padding-left: 1rem; color: var(--color-text-muted); font-style: italic; }
+
+/* Keep old class working temporarily */
+.prose-dark { @apply prose-custom; }
